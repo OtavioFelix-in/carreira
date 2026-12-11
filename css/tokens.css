@@ -1,0 +1,30 @@
+/* ============ Tokens: cores, raio e larguras do site ============ */
+/* Só existe o tema escuro (o claro é do site dev). Uma marca só: destaque âmbar.
+   --banco (azul-petróleo) é reservado a banco de dados: tags de SQL, PL/SQL e Oracle.*/
+
+:root {
+  --fundo: #15110d;
+  --fundo-elevado: #1d1813;
+  --fundo-elevado-2: #251f19;
+  --borda: #3a3128;
+
+  --texto: #f4ede3;
+  --texto-suave: #c3b6a6;
+  --texto-fraco: #a09282;
+
+  --destaque: #e0a36a;
+  --destaque-escuro: #b57a3f;
+  --destaque-fundo: rgba(224, 163, 106, 0.14);
+  --destaque-contraste: #1a120a;
+
+  --banco: #8fcfdc;
+  --banco-fundo: rgba(143, 207, 220, 0.14);
+
+  --raio-padrao: 8px;
+  --largura-max: 1180px;
+  --serifa: 'Fraunces', Georgia, serif;
+}
+
+@media (min-width: 1600px) {
+  :root { --largura-max: 1280px; }
+}

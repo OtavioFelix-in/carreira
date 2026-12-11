@@ -1,0 +1,236 @@
+// Gera as páginas do site de carreira a partir de conteudo/dados.mjs.
+//   node ferramentas/gerar-site.mjs
+// Escreve index.html, experiencia.html, qualificacoes.html, eventos.html e contato.html.
+// O cabeçalho e o rodapé ficam só aqui, então as cinco páginas sempre têm o mesmo.
+import { writeFileSync, readFileSync, statSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { inicio, experiencias, eventos } from "../conteudo/dados.mjs";
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
+const URL_SITE = "https://otaviofelix-in.github.io/carreira/";
+const URL_DEV = "https://otaviofelix-in.github.io/dev/";
+const NOME = "Otávio Felix da Silva";
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// Texto bilíngue [pt, en]: o português fica na tag e o inglês no data-en. Sem inglês, não põe data-en.
+const t = (par) => (par[1] ? `data-en="${esc(par[1])}">` : ">") + esc(par[0]);
+const vazio = (v) => v == null || (Array.isArray(v) && v.length === 0) || (Array.isArray(v) && v[0] === "");
+const versao = (rel) => `?v=${Math.floor(statSync(join(RAIZ, rel)).mtimeMs / 1000)}`;
+
+// Os estilos, na ordem em que valem (os de baixo vencem os de cima quando empatam)
+const CSS = ["fontes", "tokens", "base", "cabecalho", "apresentacao", "botoes", "secoes", "trajetoria", "qualificacoes", "contato", "rodape"];
+const linksCss = () => CSS.map((n) => `<link rel="stylesheet" href="css/${n}.css${versao(`css/${n}.css`)}">`).join("\n");
+
+const PAGINAS = [
+  { arq: "index.html", nome: ["Início", "Home"] },
+  { arq: "experiencia.html", nome: ["Experiência", "Experience"] },
+  { arq: "qualificacoes.html", nome: ["Qualificações", "Qualifications"] },
+  { arq: "eventos.html", nome: ["Eventos", "Events"] },
+  { arq: "contato.html", nome: ["Contato", "Contact"] },
+];
+
+const DESCRICOES = {
+  "index.html": ["Carreira de Otávio Felix da Silva.", "Career of Otávio Felix da Silva."],
+  "experiencia.html": ["Experiência profissional de Otávio Felix da Silva.", "Work experience of Otávio Felix da Silva."],
+  "qualificacoes.html": ["Cursos e certificados de Otávio Felix da Silva.", "Courses and certificates of Otávio Felix da Silva."],
+  "eventos.html": ["Congressos e eventos de que Otávio Felix da Silva participou.", "Conferences and events Otávio Felix da Silva took part in."],
+  "contato.html": ["Fale com Otávio Felix da Silva: e-mail, LinkedIn, GitHub e currículo em PDF.", "Get in touch with Otávio Felix da Silva: email, LinkedIn, GitHub and a resume in PDF."],
+};
+
+function cabeca(pagina) {
+  const titulo = pagina.arq === "index.html" ? [NOME, NOME] : [`${pagina.nome[0]} — ${NOME}`, `${pagina.nome[1]} — ${NOME}`];
+  const desc = DESCRICOES[pagina.arq];
+  const links = PAGINAS.map((p) => `      <a href="${p.arq}"${p.arq === pagina.arq ? ' class="atual" aria-current="page"' : ""} ${t(p.nome)}</a>`).join("\n");
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add("com-js")</script>
+<meta name="theme-color" content="#15110d">
+<title data-en="${esc(titulo[1])}">${esc(titulo[0])}</title>
+<meta name="description" content="${esc(desc[0])}" data-en-content="${esc(desc[1])}">
+<meta property="og:site_name" content="${NOME}">
+<meta property="og:title" content="${esc(titulo[0])}">
+<meta property="og:description" content="${esc(desc[0])}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="${URL_SITE}${pagina.arq === "index.html" ? "" : pagina.arq}">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-48.png?v=2" sizes="48x48" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=2">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+${linksCss()}
+</head>
+<body>
+
+<a class="pular-conteudo" href="#conteudo" data-en="Skip to content">Pular para o conteúdo</a>
+
+<header class="cabecalho" id="cabecalho">
+  <div class="cabecalho-miolo">
+    <a href="index.html" class="cabecalho-logo" aria-label="${NOME} — início"><span class="cabecalho-logo-marca" aria-hidden="true"></span></a>
+    <nav class="cabecalho-links" id="cabecalho-links">
+${links}
+      <a href="${URL_DEV}" data-en="Projects ↗">Projetos ↗</a>
+    </nav>
+    <button id="botao-idioma" class="botao-idioma" aria-label="Switch language / Mudar idioma" title="PT / EN">
+      <span id="botao-idioma-rotulo">EN</span>
+    </button>
+    <button id="botao-menu" class="botao-menu" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+`;
+}
+
+function rodape() {
+  return `</main>
+
+<footer class="rodape">
+  <p>${NOME} · Paulínia, SP · <span id="ano"></span></p>
+  <p class="rodape-links"><a href="https://www.linkedin.com/in/otaviofelix" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/OtavioFelix-in" target="_blank" rel="noopener">GitHub</a><a href="contato.html" data-en="Contact">Contato</a></p>
+</footer>
+
+<script type="module" src="js/main.js${versao("js/main.js")}"></script>
+</body>
+</html>
+`;
+}
+
+const botoesCurriculo = (centro) => `    <div class="apresentacao-acoes${centro ? " apresentacao-acoes-centro" : ""}">
+      <a href="assets/curriculo-otavio-felix.pdf" class="botao botao-principal" download data-en="Resume in PDF (PT)">Currículo em PDF (PT)</a>
+      <a href="assets/resume-otavio-felix.pdf" class="botao botao-vazado" download>Resume in PDF (EN)</a>
+    </div>`;
+
+function galeria(fotos) {
+  if (vazio(fotos)) return "";
+  const itens = fotos
+    .map((f) => {
+      const legenda = f.legenda && !vazio(f.legenda) ? `<figcaption ${t(f.legenda)}</figcaption>` : "";
+      return `        <figure><img src="assets/fotos/${f.arquivo}" alt="" loading="lazy">${legenda}</figure>`;
+    })
+    .join("\n");
+  return `      <div class="galeria">\n${itens}\n      </div>\n`;
+}
+
+// ---------- páginas ----------
+function paginaInicio(p) {
+  const foto = inicio.foto
+    ? `      <div class="apresentacao-foto"><img src="assets/fotos/${inicio.foto.arquivo}" alt="${esc(inicio.foto.alt ? inicio.foto.alt[0] : "")}"></div>\n`
+    : "";
+  return (
+    cabeca(p) +
+    `
+  <section class="apresentacao${inicio.foto ? "" : " apresentacao-sem-foto"}" id="topo">
+    <div class="apresentacao-miolo">
+${foto}      <div class="apresentacao-texto">
+        <h1>${NOME}</h1>
+${vazio(inicio.cargo) ? "" : `        <p class="apresentacao-cargo" ${t(inicio.cargo)}</p>\n`}${vazio(inicio.frase) ? "" : `        <p class="apresentacao-frase" ${t(inicio.frase)}</p>\n`}${botoesCurriculo(false)}
+      </div>
+    </div>
+  </section>
+` +
+    rodape()
+  );
+}
+
+function paginaExperiencia(p) {
+  const itens = experiencias
+    .map(
+      (e) => `    <article class="trajetoria-item">
+      <header>
+${vazio(e.periodo) ? "" : `        <p class="trajetoria-quando" ${t(e.periodo)}</p>\n`}        <h2 class="trajetoria-titulo">${esc(e.empresa)}</h2>
+${vazio(e.cargo) ? "" : `        <p class="trajetoria-subtitulo" ${t(e.cargo)}</p>\n`}      </header>
+${vazio(e.topicos) ? "" : `      <ul class="trajetoria-topicos">\n${e.topicos.map((x) => `        <li ${t(x)}</li>`).join("\n")}\n      </ul>\n`}${galeria(e.fotos)}    </article>`
+    )
+    .join("\n");
+  return (
+    cabeca(p) +
+    `
+  <section class="secao secao-primeira" id="experiencia">
+    <p class="secao-sobretitulo" ${t(p.nome)}</p>
+    <h1 class="secao-titulo" ${t(p.nome)}</h1>
+${itens}
+  </section>
+` +
+    rodape()
+  );
+}
+
+function paginaEventos(p) {
+  const itens = eventos
+    .map(
+      (e) => `    <article class="trajetoria-item">
+      <header>
+${vazio(e.data) ? "" : `        <p class="trajetoria-quando" ${t(e.data)}${e.local ? ` · ${esc(e.local)}` : ""}</p>\n`}        <h2 class="trajetoria-titulo" ${t(e.nome)}</h2>
+      </header>
+${vazio(e.texto) ? "" : `      <p class="trajetoria-texto" ${t(e.texto)}</p>\n`}${galeria(e.fotos)}    </article>`
+    )
+    .join("\n");
+  return (
+    cabeca(p) +
+    `
+  <section class="secao secao-primeira" id="eventos">
+    <p class="secao-sobretitulo" ${t(p.nome)}</p>
+    <h1 class="secao-titulo" ${t(p.nome)}</h1>
+${itens}
+  </section>
+` +
+    rodape()
+  );
+}
+
+// Qualificações: o corpo é o HTML de conteudo/qualificacoes.html (cursos e certificados, já escrito)
+function paginaQualificacoes(p) {
+  const corpo = readFileSync(join(RAIZ, "conteudo", "qualificacoes.html"), "utf8").replace(/\s+$/, "");
+  return cabeca(p) + "\n" + corpo + "\n" + rodape();
+}
+
+function paginaContato(p) {
+  return (
+    cabeca(p) +
+    `
+  <section class="secao secao-primeira secao-contato" id="contato">
+    <p class="secao-sobretitulo" ${t(p.nome)}</p>
+    <h1 class="secao-titulo" data-en="Let's talk">Vamos conversar</h1>
+
+    <div class="contato-grade">
+      <a class="contato-item" href="mailto:otavio.felix433@gmail.com">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4V4Zm0 0 8 8 8-8"/></svg>
+        <span>otavio.felix433@gmail.com</span>
+      </a>
+      <a class="contato-item" href="https://www.linkedin.com/in/otaviofelix" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.6v1.64h.05c.5-.95 1.73-1.95 3.56-1.95 3.81 0 4.52 2.5 4.52 5.76V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.96 0-2.26 1.53-2.26 3.1V21h-4V9Z"/></svg>
+        <span>linkedin.com/in/otaviofelix</span>
+      </a>
+      <a class="contato-item" href="https://github.com/OtavioFelix-in" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.93c-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.33 2.74-1.05 2.74-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .28.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        <span>github.com/OtavioFelix-in</span>
+      </a>
+      <a class="contato-item" href="${URL_DEV}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        <span data-en="My projects">Meus projetos</span>
+      </a>
+    </div>
+
+${botoesCurriculo(true).replace("botao botao-principal", "botao botao-principal botao-grande").replace("botao botao-vazado", "botao botao-vazado botao-grande")}
+  </section>
+` +
+    rodape()
+  );
+}
+
+const SAIDAS = {
+  "index.html": paginaInicio,
+  "experiencia.html": paginaExperiencia,
+  "qualificacoes.html": paginaQualificacoes,
+  "eventos.html": paginaEventos,
+  "contato.html": paginaContato,
+};
+for (const p of PAGINAS) writeFileSync(join(RAIZ, p.arq), SAIDAS[p.arq](p));
+console.log(`${PAGINAS.length} páginas geradas: ${PAGINAS.map((p) => p.arq).join(", ")}`);
