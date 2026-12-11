@@ -14,4 +14,39 @@ e as páginas `index.html`, `experiencia.html`, `eventos.html` (e as demais) sã
 - **Qualificações** é o arquivo `qualificacoes.html` desta pasta (já preenchido, com os PDFs em `assets/certificados/`).
 - O **currículo em PDF** está em `assets/curriculo-otavio-felix.pdf` (PT) e `assets/resume-otavio-felix.pdf` (EN); troque os arquivos pelos novos mantendo o nome.
 
-Exemplos de cada bloco estão comentados no próprio `dados.mjs`.
+## Exemplos
+
+Experiência (acrescente dentro de `experiencias`, da mais recente para a mais antiga):
+
+```js
+{
+  empresa: "Nome da empresa",
+  periodo: ["mar de 2026 – atual", "Mar 2026 – present"],
+  cargo: ["Seu cargo", "Your role"],
+  topicos: [["Um tópico escrito por você", "A point written by you"]],
+  fotos: [{ arquivo: "empresa/foto1.jpg", legenda: ["Legenda", "Caption"] }],
+},
+```
+
+Evento (dentro de `eventos`):
+
+```js
+{
+  nome: ["Nome do evento", "Event name"],
+  data: ["out de 2026", "Oct 2026"],
+  local: "Cidade",
+  texto: ["O que você viveu lá", "What you did there"],
+  fotos: [{ arquivo: "evento/foto1.jpg", legenda: null }],
+},
+```
+
+Momento da vida acadêmica (dentro de `vidaAcademica.momentos`, do mais antigo para o mais recente):
+
+```js
+{
+  data: ["fev de 2026", "Feb 2026"],
+  titulo: ["Primeira aula de banco de dados", "First database class"],
+  texto: ["O que aconteceu, nas suas palavras", "What happened"],
+  fotos: [{ arquivo: "puc/aula1.jpg", legenda: null }],
+},
+```

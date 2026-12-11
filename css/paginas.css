@@ -1,0 +1,331 @@
+/* ============ Apresentação: o topo da página inicial (foto, nome e cargo) ============ */
+
+.apresentacao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 96px 24px 0;
+  /* O brilho atrás da foto não pode ser cortado onde o topo termina
+     (o overflow lateral já é contido em main) */
+  overflow: visible;
+}
+
+.apresentacao::before {
+  content: '';
+  position: absolute;
+  width: 520px; height: 520px;
+  left: -140px; top: -4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--destaque-fundo), transparent 68%);
+  pointer-events: none;
+}
+
+/* Foto à esquerda, texto à direita; a largura acompanha a das seções e a do cabeçalho */
+.apresentacao-miolo {
+  position: relative;
+  z-index: 1;
+  max-width: calc(var(--largura-max) - 48px);
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.apresentacao-foto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--raio-padrao);
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fundo-elevado-2);
+}
+.apresentacao-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+
+/* Se a foto não carregar, aparece a inicial no lugar (classe sem-foto, posta pelo onerror da imagem) */
+.apresentacao-foto-reserva {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--destaque);
+  background: var(--destaque-fundo);
+}
+.apresentacao-foto.sem-foto img { display: none; }
+.apresentacao-foto.sem-foto .apresentacao-foto-reserva { display: flex; }
+
+.apresentacao-sobretitulo {
+  color: var(--destaque);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.apresentacao h1 {
+  font-family: var(--serifa);
+  font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+.apresentacao-cargo {
+  color: var(--texto-suave);
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+.apresentacao-frase {
+  color: var(--texto-suave);
+  max-width: 56ch;
+  margin: 0 0 32px;
+  font-size: 1.02rem;
+}
+.apresentacao-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.apresentacao-acoes-centro { justify-content: center; }
+
+/* Entrada: cada linha do texto sobe e aparece, uma depois da outra */
+.apresentacao-texto > * { animation: subir 0.8s cubic-bezier(.2,.7,.2,1) both; }
+.apresentacao-texto > :nth-child(1) { animation-delay: .15s; }
+.apresentacao-texto > :nth-child(2) { animation-delay: .27s; }
+.apresentacao-texto > :nth-child(3) { animation-delay: .39s; }
+.apresentacao-texto > :nth-child(4) { animation-delay: .51s; }
+.apresentacao-texto > :nth-child(5) { animation-delay: .63s; }
+@keyframes subir {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .apresentacao { padding: 56px 20px 0; }
+  .apresentacao::before { display: none; }
+  .apresentacao-miolo {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+    justify-items: center;
+  }
+  .apresentacao-foto { max-width: 220px; }
+  .apresentacao-frase { margin-left: auto; margin-right: auto; }
+  .apresentacao-acoes { justify-content: center; gap: 8px; }
+  .apresentacao-acoes .botao:not(.botao-icone) { padding: 10px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apresentacao-texto > * { animation: none; }
+}
+
+/* Sem foto (ou antes de escolher uma), o texto ocupa a linha toda */
+.apresentacao-sem-foto .apresentacao-miolo { grid-template-columns: 1fr; }
+
+/* A foto aparece inteira, na proporção dela (não é cortada em quadrado) */
+.apresentacao-foto { aspect-ratio: auto; }
+.apresentacao-foto img { height: auto; object-fit: initial; display: block; }
+
+/* O texto ocupa só a largura do título, e a linha de baixo fica centralizada sob ele */
+.apresentacao-texto { width: fit-content; max-width: 100%; }
+.apresentacao-cargo { text-align: center; }
+
+/* ============ Sobre mim: texto (com o título) de um lado, foto do outro, o texto centralizado na altura da foto ============ */
+.secao-sobre { padding-top: 300px; padding-bottom: 110px; }
+.sobre-grade {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 340px);
+  gap: 56px;
+  align-items: center;
+}
+.sobre-sem-foto { grid-template-columns: 1fr; }
+.sobre-texto { max-width: 62ch; }
+.sobre-texto p { margin: 0 0 18px; font-size: 1.1rem; color: var(--texto); }
+.sobre-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-padrao);
+  background: var(--fundo-elevado-2);
+}
+
+@media (max-width: 760px) {
+  .secao-sobre { padding-top: 150px; padding-bottom: 80px; }
+  .sobre-grade { grid-template-columns: 1fr; gap: 28px; }
+  .sobre-foto { max-width: 260px; }
+}
+
+/* ============ Vida acadêmica: título e texto centralizados, linha do tempo com os momentos ============ */
+.secao-academica { text-align: center; padding-top: 140px; }
+.academica-logo { display: block; height: 64px; width: auto; margin: 0 auto 24px; }
+.secao-academica .secao-titulo::after { left: 50%; margin-left: -28px; transform-origin: center; }
+.academica-texto { max-width: 60ch; margin: 0 auto; font-size: 1.1rem; color: var(--texto); }
+
+/* Linha vertical no meio; os momentos se alternam, esquerda e direita */
+.linha-do-tempo { list-style: none; position: relative; max-width: 980px; margin: 72px auto 0; padding: 0; text-align: left; }
+.linha-do-tempo::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--borda); }
+.momento { position: relative; width: 50%; padding: 0 52px 56px 0; }
+.momento:nth-child(even) { margin-left: 50%; padding: 0 0 56px 52px; }
+.momento::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--destaque);
+  box-shadow: 0 0 0 5px var(--fundo);
+}
+.momento:nth-child(even)::before { right: auto; left: -7px; }
+.momento-data { margin: 0 0 6px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--destaque); }
+.momento-titulo { margin: 0; font-family: var(--serifa); font-size: 1.35rem; font-weight: 600; }
+.momento-texto { margin: 10px 0 0; color: var(--texto-suave); }
+.momento .galeria { grid-template-columns: repeat(auto-fit, minmax(150px, 300px)); gap: 10px; margin-top: 16px; }
+.momento .galeria img { aspect-ratio: auto; height: auto; }
+/* Os momentos da esquerda se alinham para o lado da linha, como os da direita */
+.momento:nth-child(odd) { text-align: right; }
+.momento:nth-child(odd) .galeria { justify-content: end; }
+
+@media (max-width: 760px) {
+  .secao-academica { padding-top: 90px; }
+  .linha-do-tempo::before { left: 7px; margin-left: 0; }
+  .momento, .momento:nth-child(even) { width: auto; margin-left: 0; padding: 0 0 44px 40px; }
+  .momento:nth-child(odd) { text-align: left; }
+  .momento:nth-child(odd) .galeria { justify-content: start; }
+  .momento::before, .momento:nth-child(even)::before { left: 0; right: auto; }
+}
+
+/* ============ Trajetória: experiência e eventos (um bloco por empresa ou evento, com fotos) ============ */
+
+.trajetoria-item {
+  padding: 32px 0;
+  border-top: 1px solid var(--borda);
+}
+.trajetoria-item:first-of-type { margin-top: 28px; }
+
+.trajetoria-quando {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--destaque);
+}
+.trajetoria-titulo {
+  margin: 0;
+  font-family: var(--serifa);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.trajetoria-subtitulo { margin: 6px 0 0; color: var(--texto-suave); font-weight: 500; }
+.trajetoria-texto { margin: 14px 0 0; max-width: 64ch; color: var(--texto-suave); }
+
+.trajetoria-topicos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; max-width: 70ch; color: var(--texto-suave); }
+.trajetoria-topicos li { position: relative; padding-left: 22px; }
+.trajetoria-topicos li::before { content: "▸"; position: absolute; left: 0; color: var(--destaque); }
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.galeria figure { margin: 0; }
+.galeria img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-padrao);
+  background: var(--fundo-elevado-2);
+}
+.galeria figcaption { margin-top: 8px; color: var(--texto-fraco); font-size: 0.85rem; }
+
+@media (max-width: 760px) {
+  .galeria { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+
+/* ============ Qualificações: cursos agrupados por instituição ============ */
+/* A origem de cada curso (instituição · horas · ano) é o link para o certificado em PDF. */
+
+.cursos { margin-top: 8px; }
+.cursos-dica { margin: 8px 0 0; font-size: 0.85rem; color: var(--texto-fraco); }
+
+.curso-grupo { margin-top: 28px; }
+.curso-grupo h3 {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-fraco);
+}
+
+.curso-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borda); }
+.curso-lista li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda);
+}
+.curso-nome { color: var(--texto); }
+.curso-origem {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 16px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-fraco);
+}
+.curso-origem a { color: var(--texto-suave); text-decoration: none; border-bottom: 1px solid var(--borda); }
+.curso-origem a:hover { color: var(--destaque); border-color: var(--destaque); }
+
+@media (max-width: 760px) {
+  .curso-lista li { grid-template-columns: 1fr; gap: 2px; }
+  .curso-origem { justify-content: flex-start; }
+}
+
+/* ============ Contato ============ */
+
+.secao-contato { text-align: center; }
+.secao-contato .secao-intro { margin-left: auto; margin-right: auto; }
+
+.contato-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+  text-align: left;
+}
+.contato-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-padrao);
+  padding: 16px 18px;
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.contato-item:hover { border-color: var(--destaque-escuro); transform: translateY(-2px); color: var(--destaque); }
+.contato-item svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--destaque); }

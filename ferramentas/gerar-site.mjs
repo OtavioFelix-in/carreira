@@ -5,7 +5,7 @@
 import { writeFileSync, readFileSync, statSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { inicio, experiencias, eventos } from "../conteudo/dados.mjs";
+import { inicio, sobre, vidaAcademica, experiencias, eventos } from "../conteudo/dados.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const URL_SITE = "https://otaviofelix-in.github.io/carreira/";
@@ -19,7 +19,7 @@ const vazio = (v) => v == null || (Array.isArray(v) && v.length === 0) || (Array
 const versao = (rel) => `?v=${Math.floor(statSync(join(RAIZ, rel)).mtimeMs / 1000)}`;
 
 // Os estilos, na ordem em que valem (os de baixo vencem os de cima quando empatam)
-const CSS = ["fontes", "tokens", "base", "cabecalho", "apresentacao", "botoes", "secoes", "trajetoria", "qualificacoes", "contato", "rodape"];
+const CSS = ["fontes", "estilo", "paginas"];
 const linksCss = () => CSS.map((n) => `<link rel="stylesheet" href="css/${n}.css${versao(`css/${n}.css`)}">`).join("\n");
 
 const PAGINAS = [
@@ -119,6 +119,47 @@ function galeria(fotos) {
 }
 
 // ---------- páginas ----------
+function secaoSobre() {
+  if (vazio(sobre.paragrafos)) return "";
+  const foto = sobre.foto
+    ? `      <div class="sobre-foto"><img src="assets/fotos/${sobre.foto.arquivo}" alt="${esc(sobre.foto.alt ? sobre.foto.alt[0] : "")}" loading="lazy"></div>\n`
+    : "";
+  const paragrafos = sobre.paragrafos.map((x) => `        <p ${t(x)}</p>`).join("\n");
+  return `
+  <section class="secao secao-sobre" id="sobre">
+    <div class="sobre-grade${sobre.foto ? "" : " sobre-sem-foto"}">
+      <div class="sobre-texto">
+        <h2 class="secao-titulo" ${t(sobre.titulo)}</h2>
+${paragrafos}
+      </div>
+${foto}    </div>
+  </section>
+`;
+}
+
+function secaoVidaAcademica() {
+  if (vazio(vidaAcademica.titulo)) return "";
+  const logo = vidaAcademica.logo
+    ? `    <img class="academica-logo" src="assets/${vidaAcademica.logo.arquivo}" alt="${esc(vidaAcademica.logo.alt ? vidaAcademica.logo.alt[0] : "")}">\n`
+    : "";
+  const momentos = vazio(vidaAcademica.momentos)
+    ? ""
+    : `    <ol class="linha-do-tempo">
+${vidaAcademica.momentos
+  .map(
+    (m) => `      <li class="momento">
+${vazio(m.data) ? "" : `        <p class="momento-data" ${t(m.data)}</p>\n`}${vazio(m.titulo) ? "" : `        <h3 class="momento-titulo" ${t(m.titulo)}</h3>\n`}${vazio(m.texto) ? "" : `        <p class="momento-texto" ${t(m.texto)}</p>\n`}${galeria(m.fotos).replace(/^/gm, "  ")}      </li>`
+  )
+  .join("\n")}
+    </ol>
+`;
+  return `
+  <section class="secao secao-academica" id="vida-academica">
+${logo}    <h2 class="secao-titulo" ${t(vidaAcademica.titulo)}</h2>
+${vazio(vidaAcademica.texto) ? "" : `    <p class="academica-texto" ${t(vidaAcademica.texto)}</p>\n`}${momentos}  </section>
+`;
+}
+
 function paginaInicio(p) {
   const foto = inicio.foto
     ? `      <div class="apresentacao-foto"><img src="assets/fotos/${inicio.foto.arquivo}" alt="${esc(inicio.foto.alt ? inicio.foto.alt[0] : "")}"></div>\n`
@@ -129,12 +170,13 @@ function paginaInicio(p) {
   <section class="apresentacao${inicio.foto ? "" : " apresentacao-sem-foto"}" id="topo">
     <div class="apresentacao-miolo">
 ${foto}      <div class="apresentacao-texto">
-        <h1>${NOME}</h1>
-${vazio(inicio.cargo) ? "" : `        <p class="apresentacao-cargo" ${t(inicio.cargo)}</p>\n`}${vazio(inicio.frase) ? "" : `        <p class="apresentacao-frase" ${t(inicio.frase)}</p>\n`}${botoesCurriculo(false)}
-      </div>
+        <h1 ${vazio(inicio.titulo) ? `>${NOME}` : t(inicio.titulo)}</h1>
+${vazio(inicio.cargo) ? "" : `        <p class="apresentacao-cargo" ${t(inicio.cargo)}</p>\n`}${vazio(inicio.frase) ? "" : `        <p class="apresentacao-frase" ${t(inicio.frase)}</p>\n`}      </div>
     </div>
   </section>
 ` +
+    secaoSobre() +
+    secaoVidaAcademica() +
     rodape()
   );
 }
