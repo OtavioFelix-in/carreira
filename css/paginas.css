@@ -355,31 +355,85 @@
   .curso-origem { justify-content: flex-start; }
 }
 
-/* ============ Contato ============ */
+/* ============ Contato: cartões grandes (ícone, rótulo e endereço) e os currículos para baixar ============ */
 
-.secao-contato { text-align: center; }
-.secao-contato .secao-intro { margin-left: auto; margin-right: auto; }
+.secao-contato { max-width: 980px; text-align: center; }
+/* o traço do título acompanha o texto centralizado */
+.secao-contato .secao-titulo::after { left: 50%; margin-left: -28px; transform-origin: center; }
+.secao-contato .secao-titulo { font-size: clamp(2.2rem, 5vw, 3.2rem); }
 
 .contato-grade {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin-top: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 44px;
   text-align: left;
 }
 .contato-item {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 18px;
+  padding: 24px 26px;
   background: var(--fundo-elevado);
   border: 1px solid var(--borda);
-  border-radius: var(--raio-padrao);
-  padding: 16px 18px;
+  border-radius: 16px;
   color: var(--texto);
   text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: border-color 0.2s, transform 0.2s;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.25s, background-color 0.2s, box-shadow 0.25s;
 }
-.contato-item:hover { border-color: var(--destaque-escuro); transform: translateY(-2px); color: var(--destaque); }
-.contato-item svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--destaque); }
+/* brilho âmbar que aparece no canto ao passar o mouse */
+.contato-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px 120px at 100% 0%, var(--destaque-fundo), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.contato-item:hover, .contato-item:focus-visible {
+  border-color: var(--destaque-escuro);
+  transform: translateY(-4px);
+  background: var(--fundo-elevado-2);
+  box-shadow: 0 18px 36px -22px rgba(224, 163, 106, 0.55);
+}
+.contato-item:hover::before, .contato-item:focus-visible::before { opacity: 1; }
+
+.contato-icone {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--destaque-fundo);
+  color: var(--destaque);
+}
+.contato-icone svg { width: 24px; height: 24px; }
+.contato-texto { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.contato-rotulo { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-fraco); }
+.contato-valor { font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+.contato-seta { flex: 0 0 auto; font-size: 1.3rem; color: var(--destaque); transition: transform 0.25s; }
+.contato-item:hover .contato-seta, .contato-item:focus-visible .contato-seta { transform: translate(4px, -4px); }
+.contato-curriculos .contato-item:hover .contato-seta { transform: translateY(4px); }
+
+.contato-subtitulo {
+  margin: 64px 0 0;
+  font-family: var(--serifa);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.contato-curriculos { margin-top: 24px; }
+
+@media (max-width: 760px) {
+  .contato-grade { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; }
+  .contato-item { padding: 18px 18px; gap: 14px; }
+  .contato-icone { width: 44px; height: 44px; border-radius: 12px; }
+  .contato-subtitulo { margin-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contato-item, .contato-seta, .contato-item::before { transition: none; }
+}

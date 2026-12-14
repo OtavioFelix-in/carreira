@@ -245,34 +245,51 @@ function paginaQualificacoes(p) {
   return cabeca(p) + "\n" + corpo + "\n" + rodape();
 }
 
+// Contato: cartões grandes com ícone, rótulo e endereço; embaixo, os currículos para baixar.
+const ICONE_EMAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+const ICONE_LINKEDIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.6v1.64h.05c.5-.95 1.73-1.95 3.56-1.95 3.81 0 4.52 2.5 4.52 5.76V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.96 0-2.26 1.53-2.26 3.1V21h-4V9Z"/></svg>';
+const ICONE_GITHUB = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.93c-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.33 2.74-1.05 2.74-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .28.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>';
+const ICONE_PROJETOS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>';
+const ICONE_PDF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 14h6M9 17h4"/></svg>';
+
+function cartaoContato({ href, icone, rotulo, valor, externo, baixar, seta }) {
+  const alvo = externo ? ' target="_blank" rel="noopener"' : "";
+  const dl = baixar ? " download" : "";
+  return `      <a class="contato-item" href="${href}"${alvo}${dl}>
+        <span class="contato-icone">${icone}</span>
+        <span class="contato-texto">
+          <span class="contato-rotulo" ${t(rotulo)}</span>
+          <span class="contato-valor" ${t(valor)}</span>
+        </span>
+        <span class="contato-seta" aria-hidden="true">${seta || "↗"}</span>
+      </a>`;
+}
+
 function paginaContato(p) {
+  const contatos = [
+    { href: "mailto:otavio.felix433@gmail.com", icone: ICONE_EMAIL, rotulo: ["E-mail", "Email"], valor: ["otavio.felix433@gmail.com", ""] },
+    { href: "https://www.linkedin.com/in/otaviofelix", icone: ICONE_LINKEDIN, rotulo: ["LinkedIn", "LinkedIn"], valor: ["linkedin.com/in/otaviofelix", ""], externo: true },
+    { href: "https://github.com/OtavioFelix-in", icone: ICONE_GITHUB, rotulo: ["GitHub", "GitHub"], valor: ["github.com/OtavioFelix-in", ""], externo: true },
+    { href: URL_DEV, icone: ICONE_PROJETOS, rotulo: ["Projetos", "Projects"], valor: ["Meus projetos", "My projects"] },
+  ];
+  const curriculos = [
+    { href: "assets/curriculo-otavio-felix.pdf", icone: ICONE_PDF, rotulo: ["PDF · Português", "PDF · Portuguese"], valor: ["Currículo", "Resume"], baixar: true, seta: "↓" },
+    { href: "assets/resume-otavio-felix.pdf", icone: ICONE_PDF, rotulo: ["PDF · Inglês", "PDF · English"], valor: ["Resume (EN)", "Resume (EN)"], baixar: true, seta: "↓" },
+  ];
   return (
     cabeca(p) +
     `
   <section class="secao secao-primeira secao-contato" id="contato">
-    <p class="secao-sobretitulo" ${t(p.nome)}</p>
     <h1 class="secao-titulo" data-en="Let's talk">Vamos conversar</h1>
 
     <div class="contato-grade">
-      <a class="contato-item" href="mailto:otavio.felix433@gmail.com">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4V4Zm0 0 8 8 8-8"/></svg>
-        <span>otavio.felix433@gmail.com</span>
-      </a>
-      <a class="contato-item" href="https://www.linkedin.com/in/otaviofelix" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.6v1.64h.05c.5-.95 1.73-1.95 3.56-1.95 3.81 0 4.52 2.5 4.52 5.76V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.96 0-2.26 1.53-2.26 3.1V21h-4V9Z"/></svg>
-        <span>linkedin.com/in/otaviofelix</span>
-      </a>
-      <a class="contato-item" href="https://github.com/OtavioFelix-in" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.93c-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.33 2.74-1.05 2.74-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .28.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
-        <span>github.com/OtavioFelix-in</span>
-      </a>
-      <a class="contato-item" href="${URL_DEV}">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        <span data-en="My projects">Meus projetos</span>
-      </a>
+${contatos.map(cartaoContato).join("\n")}
     </div>
 
-${botoesCurriculo(true).replace("botao botao-principal", "botao botao-principal botao-grande").replace("botao botao-vazado", "botao botao-vazado botao-grande")}
+    <h2 class="contato-subtitulo" data-en="Resume">Currículo</h2>
+    <div class="contato-grade contato-curriculos">
+${curriculos.map(cartaoContato).join("\n")}
+    </div>
   </section>
 ` +
     rodape()
