@@ -172,39 +172,109 @@
 .secao-academica .secao-titulo::after { left: 50%; margin-left: -28px; transform-origin: center; }
 .academica-texto { max-width: 60ch; margin: 0 auto; font-size: 1.1rem; color: var(--texto); }
 
-/* Linha vertical no meio; os momentos se alternam, esquerda e direita */
-.linha-do-tempo { list-style: none; position: relative; max-width: 980px; margin: 72px auto 0; padding: 0; text-align: left; }
+/* Linha vertical no meio. Cada momento tem a foto de um lado e o texto do outro, alternando;
+   o texto fica centralizado na altura da foto. */
+.linha-do-tempo { list-style: none; position: relative; max-width: 1080px; margin: 72px auto 0; padding: 0; text-align: left; }
 .linha-do-tempo::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--borda); }
-.momento { position: relative; width: 50%; padding: 0 52px 56px 0; }
-.momento:nth-child(even) { margin-left: 50%; padding: 0 0 56px 52px; }
+.momento { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-bottom: 72px; }
 .momento::before {
   content: "";
   position: absolute;
   top: 6px;
-  right: -7px;
+  left: 50%;
   width: 14px;
   height: 14px;
+  margin-left: -7px;
   border-radius: 50%;
   background: var(--destaque);
   box-shadow: 0 0 0 5px var(--fundo);
 }
-.momento:nth-child(even)::before { right: auto; left: -7px; }
+.momento-fotos, .momento-corpo { padding: 0 52px; }
+
+/* Momentos ímpares: foto à esquerda (colada na linha), texto à direita */
+.momento:nth-child(odd) .momento-fotos { grid-column: 1; grid-row: 1; }
+.momento:nth-child(odd) .momento-fotos .galeria { justify-content: end; }
+.momento:nth-child(odd) .momento-corpo { grid-column: 2; grid-row: 1; text-align: left; }
+/* Momentos pares: foto à direita, texto à esquerda */
+.momento:nth-child(even) .momento-fotos { grid-column: 2; grid-row: 1; }
+.momento:nth-child(even) .momento-fotos .galeria { justify-content: start; }
+.momento:nth-child(even) .momento-corpo { grid-column: 1; grid-row: 1; text-align: right; }
+
 .momento-data { margin: 0 0 6px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--destaque); }
-.momento-titulo { margin: 0; font-family: var(--serifa); font-size: 1.35rem; font-weight: 600; }
-.momento-texto { margin: 10px 0 0; color: var(--texto-suave); }
-.momento .galeria { grid-template-columns: repeat(auto-fit, minmax(150px, 300px)); gap: 10px; margin-top: 16px; }
+.momento-titulo { margin: 0; font-family: var(--serifa); font-size: 1.5rem; font-weight: 600; }
+.momento-texto { margin: 10px 0 0; font-size: 1.1rem; color: var(--texto); }
+.momento-subtitulo { margin: 6px 0 0; font-weight: 500; color: var(--texto-suave); }
+.momento-texto + .momento-texto { margin-top: 14px; }
+.momento-topicos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; color: var(--texto); }
+.momento-topicos li { position: relative; padding-left: 22px; }
+.momento-topicos li::before { content: "▸"; position: absolute; left: 0; color: var(--destaque); }
+/* Textos alinhados à direita (momentos pares): o marcador vai para o lado da linha */
+.momento:nth-child(even) .momento-topicos li { padding: 0 22px 0 0; }
+.momento:nth-child(even) .momento-topicos li::before { left: auto; right: 0; content: "◂"; }
+/* Uma foto: 300 px de largura. Várias fotos: duas colunas, uma ao lado da outra. */
+.momento .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 0; }
+.momento .galeria:has(figure:only-child) { grid-template-columns: minmax(0, 300px); }
 .momento .galeria img { aspect-ratio: auto; height: auto; }
-/* Os momentos da esquerda se alinham para o lado da linha, como os da direita */
-.momento:nth-child(odd) { text-align: right; }
-.momento:nth-child(odd) .galeria { justify-content: end; }
 
 @media (max-width: 760px) {
   .secao-academica { padding-top: 90px; }
   .linha-do-tempo::before { left: 7px; margin-left: 0; }
-  .momento, .momento:nth-child(even) { width: auto; margin-left: 0; padding: 0 0 44px 40px; }
-  .momento:nth-child(odd) { text-align: left; }
-  .momento:nth-child(odd) .galeria { justify-content: start; }
-  .momento::before, .momento:nth-child(even)::before { left: 0; right: auto; }
+  .momento { display: flex; flex-direction: column; gap: 20px; padding: 0 0 52px 40px; }
+  .momento::before { left: 0; margin-left: 0; }
+  .momento-fotos, .momento-corpo { padding: 0; }
+  .momento:nth-child(n) .momento-corpo { text-align: left; }
+  .momento:nth-child(n) .momento-fotos .galeria { justify-content: start; }
+  .momento:nth-child(even) .momento-topicos li { padding: 0 0 0 22px; }
+  .momento:nth-child(even) .momento-topicos li::before { left: 0; right: auto; content: "▸"; }
+}
+
+/* ============ Experiência: empresa e período à esquerda da linha, fotos e texto à direita ============ */
+.secao-experiencia { max-width: 1120px; }
+.exp-linha { list-style: none; margin: 72px 0 0; padding: 0; }
+.exp { position: relative; display: grid; grid-template-columns: 250px 72px minmax(0, 1fr); padding-bottom: 140px; }
+.exp:last-child { padding-bottom: 40px; }
+/* a linha vertical e a bolinha ficam na coluna do meio */
+.exp::before { content: ""; position: absolute; top: 14px; bottom: 0; left: 285px; width: 2px; background: var(--borda); }
+.exp:last-child::before { bottom: auto; height: 90px; background: linear-gradient(var(--borda), transparent); }
+.exp::after { content: ""; position: absolute; top: 8px; left: 279px; width: 14px; height: 14px; border-radius: 50%; background: var(--destaque); box-shadow: 0 0 0 6px var(--fundo); }
+
+/* a empresa acompanha a rolagem enquanto o conteúdo dela passa */
+.exp-rotulo { grid-column: 1; text-align: right; align-self: start; position: sticky; top: 110px; }
+.exp-empresa { margin: 0; font-family: var(--serifa); font-size: 1.7rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.exp-periodo { margin: 8px 0 0; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-fraco); }
+
+.exp-conteudo { grid-column: 3; min-width: 0; }
+
+/* faixa de fotos: todas na mesma altura, rolagem horizontal quando passam da largura */
+.exp-fotos {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 14px;
+  margin-bottom: 36px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--destaque-escuro) transparent;
+}
+.exp-fotos figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; }
+.exp-fotos img { display: block; height: 300px; width: auto; max-width: none; border-radius: 12px; border: 1px solid var(--borda); background: var(--fundo-elevado-2); }
+.exp-fotos figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--texto-fraco); }
+.exp-fotos::-webkit-scrollbar { height: 6px; }
+.exp-fotos::-webkit-scrollbar-thumb { background: var(--destaque-escuro); border-radius: 3px; }
+
+.exp-cargo { margin: 0 0 18px; font-family: var(--serifa); font-size: 1.5rem; font-weight: 600; }
+.exp-texto { margin: 0 0 18px; max-width: 66ch; font-size: 1.08rem; line-height: 1.85; color: var(--texto); }
+.exp-topicos { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; max-width: 70ch; }
+.exp-topicos li { position: relative; padding-left: 26px; line-height: 1.8; color: var(--texto-suave); }
+.exp-topicos li::before { content: "▸"; position: absolute; left: 0; color: var(--destaque); }
+
+@media (max-width: 860px) {
+  .exp { grid-template-columns: 1fr; padding: 0 0 90px 36px; }
+  .exp::before { left: 6px; }
+  .exp::after { left: 0; }
+  .exp-rotulo { grid-column: 1; position: static; text-align: left; margin-bottom: 22px; }
+  .exp-conteudo { grid-column: 1; }
+  .exp-fotos img { height: 220px; }
 }
 
 /* ============ Trajetória: experiência e eventos (um bloco por empresa ou evento, com fotos) ============ */

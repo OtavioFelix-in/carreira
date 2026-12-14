@@ -137,6 +137,22 @@ ${foto}    </div>
 `;
 }
 
+// Um momento da linha do tempo: as fotos de um lado, o texto do outro (o CSS alterna os lados).
+// Campos: data, titulo, subtitulo, texto (um parágrafo [pt, en]), paragrafos (vários), topicos, fotos.
+function momentoHtml(m) {
+  const paragrafos = [...(vazio(m.texto) ? [] : [m.texto]), ...(m.paragrafos || [])];
+  const corpo = [
+    vazio(m.data) ? "" : `          <p class="momento-data" ${t(m.data)}</p>\n`,
+    vazio(m.titulo) ? "" : `          <h3 class="momento-titulo" ${t(m.titulo)}</h3>\n`,
+    vazio(m.subtitulo) ? "" : `          <p class="momento-subtitulo" ${t(m.subtitulo)}</p>\n`,
+    paragrafos.map((x) => `          <p class="momento-texto" ${t(x)}</p>\n`).join(""),
+    vazio(m.topicos) ? "" : `          <ul class="momento-topicos">\n${m.topicos.map((x) => `            <li ${t(x)}</li>`).join("\n")}\n          </ul>\n`,
+  ].join("");
+  const fotos = galeria(m.fotos);
+  return `      <li class="momento${corpo ? " momento-com-texto" : ""}">
+${fotos ? `        <div class="momento-fotos">\n${fotos.replace(/^/gm, "  ")}        </div>\n` : ""}${corpo ? `        <div class="momento-corpo">\n${corpo}        </div>\n` : ""}      </li>`;
+}
+
 function secaoVidaAcademica() {
   if (vazio(vidaAcademica.titulo)) return "";
   const logo = vidaAcademica.logo
@@ -145,12 +161,7 @@ function secaoVidaAcademica() {
   const momentos = vazio(vidaAcademica.momentos)
     ? ""
     : `    <ol class="linha-do-tempo">
-${vidaAcademica.momentos
-  .map(
-    (m) => `      <li class="momento">
-${vazio(m.data) ? "" : `        <p class="momento-data" ${t(m.data)}</p>\n`}${vazio(m.titulo) ? "" : `        <h3 class="momento-titulo" ${t(m.titulo)}</h3>\n`}${vazio(m.texto) ? "" : `        <p class="momento-texto" ${t(m.texto)}</p>\n`}${galeria(m.fotos).replace(/^/gm, "  ")}      </li>`
-  )
-  .join("\n")}
+${vidaAcademica.momentos.map(momentoHtml).join("\n")}
     </ol>
 `;
   return `
@@ -181,24 +192,32 @@ ${vazio(inicio.cargo) ? "" : `        <p class="apresentacao-cargo" ${t(inicio.c
   );
 }
 
+// Experiência: à esquerda da linha ficam a empresa e o período; à direita, uma faixa de fotos,
+// o cargo, o texto principal e os tópicos. Da mais recente para a mais antiga.
+function experienciaHtml(e) {
+  const paragrafos = [...(vazio(e.texto) ? [] : [e.texto]), ...(e.paragrafos || [])];
+  const fotos = vazio(e.fotos)
+    ? ""
+    : `        <div class="exp-fotos" tabindex="0" role="group" aria-label="Fotos">\n${e.fotos
+        .map((f) => `          <figure><img src="assets/fotos/${f.arquivo}" alt="" loading="lazy">${f.legenda && !vazio(f.legenda) ? `<figcaption ${t(f.legenda)}</figcaption>` : ""}</figure>`)
+        .join("\n")}\n        </div>\n`;
+  return `      <li class="exp">
+        <div class="exp-rotulo">
+          <h2 class="exp-empresa">${esc(e.empresa)}</h2>
+${vazio(e.periodo) ? "" : `          <p class="exp-periodo" ${t(e.periodo)}</p>\n`}        </div>
+        <div class="exp-conteudo">
+${fotos}${vazio(e.cargo) ? "" : `          <h3 class="exp-cargo" ${t(e.cargo)}</h3>\n`}${paragrafos.map((x) => `          <p class="exp-texto" ${t(x)}</p>\n`).join("")}${vazio(e.topicos) ? "" : `          <ul class="exp-topicos">\n${e.topicos.map((x) => `            <li ${t(x)}</li>`).join("\n")}\n          </ul>\n`}        </div>
+      </li>`;
+}
+
 function paginaExperiencia(p) {
-  const itens = experiencias
-    .map(
-      (e) => `    <article class="trajetoria-item">
-      <header>
-${vazio(e.periodo) ? "" : `        <p class="trajetoria-quando" ${t(e.periodo)}</p>\n`}        <h2 class="trajetoria-titulo">${esc(e.empresa)}</h2>
-${vazio(e.cargo) ? "" : `        <p class="trajetoria-subtitulo" ${t(e.cargo)}</p>\n`}      </header>
-${vazio(e.topicos) ? "" : `      <ul class="trajetoria-topicos">\n${e.topicos.map((x) => `        <li ${t(x)}</li>`).join("\n")}\n      </ul>\n`}${galeria(e.fotos)}    </article>`
-    )
-    .join("\n");
+  const linha = experiencias.length ? `    <ol class="exp-linha">\n${experiencias.map(experienciaHtml).join("\n")}\n    </ol>\n` : "";
   return (
     cabeca(p) +
     `
-  <section class="secao secao-primeira" id="experiencia">
-    <p class="secao-sobretitulo" ${t(p.nome)}</p>
+  <section class="secao secao-primeira secao-experiencia" id="experiencia">
     <h1 class="secao-titulo" ${t(p.nome)}</h1>
-${itens}
-  </section>
+${linha}  </section>
 ` +
     rodape()
   );
