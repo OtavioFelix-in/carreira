@@ -10,7 +10,7 @@
 // ---------- Início ----------
 export const inicio = {
   titulo: ["Oi! Meu nome é Otávio", "Hi! My name is Otávio"], // a primeira linha grande
-  cargo: ["Sou DEV a 1 ano.", "I've been a DEV for 1 year."],          // a linha logo abaixo
+  cargo: ["Sou DEV há 1 ano.", "I've been a DEV for 1 year."],          // a linha logo abaixo
   frase: null,  // o parágrafo de apresentação: ["...", "..."]
   foto: { arquivo: "inicio/foto.jpg", alt: ["Foto de Otávio Felix da Silva", "Photo of Otávio Felix da Silva"] },
 };
