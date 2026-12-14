@@ -21,7 +21,6 @@ export const sobre = {
   foto: { arquivo: "sobre/foto.jpg", alt: ["Foto de Otávio Felix da Silva", "Photo of Otávio Felix da Silva"] },
   paragrafos: [
     ["Sou desenvolvedor há 1 ano e ainda estou em formação. Estudo Sistemas de Informação na PUC-Campinas.", "I've been a developer for 1 year and I'm still studying. I study Information Systems at PUC-Campinas."],
-    ["Sou uma pessoa simpática e gosto de fazer amigos.", "I'm a friendly person and I like making friends."],
     ["Sou brasileiro e nasci em Pedreira, São Paulo.", "I'm Brazilian and I was born in Pedreira, São Paulo."],
   ],
 };
