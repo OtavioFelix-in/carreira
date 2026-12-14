@@ -267,6 +267,18 @@
 .exp-topicos { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; max-width: 70ch; }
 .exp-topicos li { position: relative; padding-left: 26px; line-height: 1.8; color: var(--texto-suave); }
 .exp-topicos li::before { content: "▸"; position: absolute; left: 0; color: var(--destaque); }
+.exp-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 0; }
+.exp-links a {
+  padding: 9px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+.exp-links a:hover { color: var(--destaque); border-color: var(--destaque-escuro); }
 
 @media (max-width: 860px) {
   .exp { grid-template-columns: 1fr; padding: 0 0 90px 36px; }
@@ -277,35 +289,7 @@
   .exp-fotos img { height: 220px; }
 }
 
-/* ============ Trajetória: experiência e eventos (um bloco por empresa ou evento, com fotos) ============ */
-
-.trajetoria-item {
-  padding: 32px 0;
-  border-top: 1px solid var(--borda);
-}
-.trajetoria-item:first-of-type { margin-top: 28px; }
-
-.trajetoria-quando {
-  margin: 0 0 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--destaque);
-}
-.trajetoria-titulo {
-  margin: 0;
-  font-family: var(--serifa);
-  font-size: clamp(1.4rem, 3vw, 1.8rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.trajetoria-subtitulo { margin: 6px 0 0; color: var(--texto-suave); font-weight: 500; }
-.trajetoria-texto { margin: 14px 0 0; max-width: 64ch; color: var(--texto-suave); }
-
-.trajetoria-topicos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; max-width: 70ch; color: var(--texto-suave); }
-.trajetoria-topicos li { position: relative; padding-left: 22px; }
-.trajetoria-topicos li::before { content: "▸"; position: absolute; left: 0; color: var(--destaque); }
+/* ============ Galeria de fotos (usada na linha do tempo da Vida acadêmica) ============ */
 
 .galeria {
   display: grid;

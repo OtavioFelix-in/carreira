@@ -206,7 +206,7 @@ function experienciaHtml(e) {
           <h2 class="exp-empresa">${esc(e.empresa)}</h2>
 ${vazio(e.periodo) ? "" : `          <p class="exp-periodo" ${t(e.periodo)}</p>\n`}        </div>
         <div class="exp-conteudo">
-${fotos}${vazio(e.cargo) ? "" : `          <h3 class="exp-cargo" ${t(e.cargo)}</h3>\n`}${paragrafos.map((x) => `          <p class="exp-texto" ${t(x)}</p>\n`).join("")}${vazio(e.topicos) ? "" : `          <ul class="exp-topicos">\n${e.topicos.map((x) => `            <li ${t(x)}</li>`).join("\n")}\n          </ul>\n`}        </div>
+${fotos}${vazio(e.cargo) ? "" : `          <h3 class="exp-cargo" ${t(e.cargo)}</h3>\n`}${paragrafos.map((x) => `          <p class="exp-texto" ${t(x)}</p>\n`).join("")}${vazio(e.topicos) ? "" : `          <ul class="exp-topicos">\n${e.topicos.map((x) => `            <li ${t(x)}</li>`).join("\n")}\n          </ul>\n`}${vazio(e.links) ? "" : `          <p class="exp-links">${e.links.map((l) => `<a href="${l.href}" target="_blank" rel="noopener" ${t(l.texto)}</a>`).join("")}</p>\n`}        </div>
       </li>`;
 }
 
@@ -224,23 +224,16 @@ ${linha}  </section>
 }
 
 function paginaEventos(p) {
-  const itens = eventos
-    .map(
-      (e) => `    <article class="trajetoria-item">
-      <header>
-${vazio(e.data) ? "" : `        <p class="trajetoria-quando" ${t(e.data)}${e.local ? ` · ${esc(e.local)}` : ""}</p>\n`}        <h2 class="trajetoria-titulo" ${t(e.nome)}</h2>
-      </header>
-${vazio(e.texto) ? "" : `      <p class="trajetoria-texto" ${t(e.texto)}</p>\n`}${galeria(e.fotos)}    </article>`
-    )
-    .join("\n");
+  const itens = eventos.map((e) =>
+    experienciaHtml({ empresa: e.nome, periodo: e.data, cargo: e.subtitulo, texto: e.texto, paragrafos: e.paragrafos, topicos: e.topicos, links: e.links, fotos: e.fotos })
+  );
+  const linha = itens.length ? `    <ol class="exp-linha">\n${itens.join("\n")}\n    </ol>\n` : "";
   return (
     cabeca(p) +
     `
-  <section class="secao secao-primeira" id="eventos">
-    <p class="secao-sobretitulo" ${t(p.nome)}</p>
+  <section class="secao secao-primeira secao-experiencia" id="eventos">
     <h1 class="secao-titulo" ${t(p.nome)}</h1>
-${itens}
-  </section>
+${linha}  </section>
 ` +
     rodape()
   );

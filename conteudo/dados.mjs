@@ -94,4 +94,58 @@ export const experiencias = [
 
 // ---------- Eventos e congressos ----------
 export const eventos = [
+  {
+    nome: "DevFest Campinas 2026",
+    data: ["28 de nov de 2026", "Nov 28, 2026"],
+    subtitulo: ["Encontro de desenvolvedores", "Developer meetup"],
+    texto: ["O DevFest Campinas, organizado pelo GDG Campinas, foi um encontro de desenvolvedores promovido na PUC, na edição de 10 anos do evento. Teve empresas como a Bosch e diversos profissionais da área.", "DevFest Campinas, organized by GDG Campinas, was a developer meetup hosted at PUC, in the event's 10-year edition. It had companies such as Bosch and many professionals from the field."],
+    topicos: [
+      ["Participei de uma apresentação prática de construção de site usando o Google AI Studio e fiz um mini site com o Gemini.", "I took part in a hands-on session on building a website with Google AI Studio and made a mini site with Gemini."],
+      ["Encontrei muita gente da área de TI, inclusive veteranos do meu curso de Sistemas de Informação e de outros cursos da PUC-Campinas.", "I met many people from the IT field, including seniors from my Information Systems course and from other courses at PUC-Campinas."],
+    ],
+    fotos: [
+      { arquivo: "devfest/01-banner.jpg", legenda: null },
+      { arquivo: "devfest/02-cracha.jpg", legenda: null },
+      { arquivo: "devfest/03-ai-studio.jpg", legenda: null },
+    ],
+  },
+  {
+    nome: "Feira de Estágios da PUC-Campinas",
+    data: ["30 de set de 2026", "Sep 30, 2026"],
+    subtitulo: ["Duas palestras", "Two talks"],
+    texto: ["Participei de duas palestras na Feira de Estágios da PUC-Campinas: uma com a equipe do Agibank e outra com um líder de cibersegurança da Bosch.", "I attended two talks at the PUC-Campinas Internship Fair: one with the Agibank team and another with a cybersecurity leader from Bosch."],
+    topicos: [
+      ["Agibank: Como é a cultura do banco que foi listado na maior bolsa de valores do mundo (50 minutos).", "Agibank: What the culture is like at the bank that was listed on the world's largest stock exchange (50 minutes)."],
+      ["Bosch: Carreira na engenharia e a cibersegurança no mundo automotivo (50 minutos).", "Bosch: A career in engineering and cybersecurity in the automotive world (50 minutes)."],
+    ],
+    links: [
+      { href: "assets/certificados/feira-estagios-agibank.pdf", texto: ["Certificado: Agibank (PDF)", "Certificate: Agibank (PDF)"] },
+      { href: "assets/certificados/feira-estagios-bosch.pdf", texto: ["Certificado: Bosch (PDF)", "Certificate: Bosch (PDF)"] },
+    ],
+    fotos: [
+      { arquivo: "feira-estagios/01-agibank.jpg", legenda: null },
+      { arquivo: "feira-estagios/02-bosch.jpg", legenda: null },
+    ],
+  },
+  {
+    nome: "28ª Semana Integrada da PUC-Campinas",
+    data: ["23 e 24 de set de 2026", "Sep 23–24, 2026"],
+    subtitulo: ["Três palestras", "Three talks"],
+    texto: ["Na Semana Integrada da PUC-Campinas, promovida pela Escola Politécnica, teve várias palestras, e eu participei de três.", "At PUC-Campinas's Integrated Week, held by the Polytechnic School, there were many talks, and I attended three."],
+    topicos: [
+      ["Palestra com a presidente do CREA São Paulo.", "A talk with the president of CREA São Paulo."],
+      ["Palestra com engenheiros da Eaton.", "A talk with engineers from Eaton."],
+      ["Palestra com uma líder de cibersegurança da CPQD: \"CPQD 50 anos: história de suas soluções e AppSec para os desafios do futuro\".", "A talk with a cybersecurity leader from CPQD: \"CPQD 50 years: the history of its solutions and AppSec for the challenges of the future\"."],
+    ],
+    fotos: [
+      { arquivo: "semana-integrada/01-abertura.jpg", legenda: null },
+      { arquivo: "semana-integrada/02-semana-integrada.jpg", legenda: null },
+      { arquivo: "semana-integrada/03-palco.jpg", legenda: null },
+      { arquivo: "semana-integrada/04-palestrante.jpg", legenda: null },
+      { arquivo: "semana-integrada/05-eaton-1.jpg", legenda: null },
+      { arquivo: "semana-integrada/06-eaton-2.jpg", legenda: null },
+      { arquivo: "semana-integrada/07-cpqd-titulo.jpg", legenda: null },
+      { arquivo: "semana-integrada/08-cpqd.jpg", legenda: null },
+    ],
+  },
 ];
