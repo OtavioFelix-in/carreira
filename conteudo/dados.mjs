@@ -86,6 +86,7 @@ export const experiencias = [
       ["Controlei de 200 a 300 certificações de operadores, com rastreabilidade para auditoria.", "I handled 200 to 300 operator certifications, with traceability for audits."],
     ],
     fotos: [
+      { arquivo: "arctest/2025-09-10.jpg", legenda: null },
       { arquivo: "arctest/2025-09-19.jpg", legenda: null },
       { arquivo: "arctest/2025-10-22.jpg", legenda: null },
     ],
