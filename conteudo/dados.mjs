@@ -1,4 +1,4 @@
-// Aqui ficam os textos do site de carreira. Quem escreve é o Otávio; o gerador só encaixa na página.
+// Aqui ficam os textos do site de carreira. O gerador encaixa cada um na página.
 //
 //   node ferramentas/gerar-site.mjs
 //

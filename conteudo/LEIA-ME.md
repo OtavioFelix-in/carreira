@@ -1,6 +1,6 @@
 # Como preencher o conteúdo
 
-Todo o texto do site mora em **`dados.mjs`**. Quem escreve é o Otávio; depois de editar, rode
+Todo o texto do site mora em **`dados.mjs`**. Depois de editar, rode
 
 ```bash
 node ferramentas/gerar-site.mjs
