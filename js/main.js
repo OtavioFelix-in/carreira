@@ -6,9 +6,11 @@ import { iniciarIdioma } from "./idioma.js";
 import { iniciarMenu } from "./menu.js";
 import { iniciarRevelacao } from "./revelacao.js";
 import { iniciarRodape } from "./rodape.js";
+import { iniciarQualificacoes } from "./qualificacoes.js";
 
 iniciarTransicao();
 iniciarIdioma();
 iniciarMenu();
 iniciarRevelacao();
 iniciarRodape();
+iniciarQualificacoes();

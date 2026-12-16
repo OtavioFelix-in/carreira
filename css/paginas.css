@@ -313,47 +313,55 @@
   .galeria { grid-template-columns: 1fr 1fr; gap: 10px; }
 }
 
-/* ============ Qualificações: cursos agrupados por instituição ============ */
-/* A origem de cada curso (instituição · horas · ano) é o link para o certificado em PDF. */
+/* ============ Qualificações: resumo, filtro e cartões com o certificado visível ============ */
 
-.cursos { margin-top: 8px; }
-.cursos-dica { margin: 8px 0 0; font-size: 0.85rem; color: var(--texto-fraco); }
+.qual-filtros { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 8px; }
+.qual-filtro {
+  font: inherit; font-size: 0.9rem; font-weight: 500;
+  padding: 8px 18px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--texto-suave); border: 1px solid var(--borda);
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.qual-filtro:hover, .qual-filtro:focus-visible { color: var(--destaque); border-color: var(--destaque-escuro); }
+.qual-filtro.ativo { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); font-weight: 600; }
 
-.curso-grupo { margin-top: 28px; }
-.curso-grupo h3 {
-  margin: 0 0 8px;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--texto-fraco);
+.qual-grupo { margin-top: 36px; }
+.qual-grupo[hidden] { display: none; }
+.qual-grupo-titulo {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 16px;
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-fraco);
 }
+.qual-grupo-titulo::after { content: ""; flex: 1; height: 1px; background: var(--borda); order: 3; }
+.qual-contagem { order: 2; padding: 2px 9px; border-radius: 999px; background: var(--destaque-fundo); color: var(--destaque); font-size: 0.75rem; letter-spacing: 0; }
 
-.curso-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borda); }
-.curso-lista li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-  align-items: baseline;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--borda);
+.qual-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.qual-cartao {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 20px 22px;
+  background: var(--fundo-elevado); border: 1px solid var(--borda); border-radius: 16px;
+  transition: border-color .2s, transform .25s, box-shadow .25s;
 }
-.curso-nome { color: var(--texto); }
-.curso-origem {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px 16px;
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--texto-fraco);
+.qual-cartao:hover { border-color: var(--destaque-escuro); transform: translateY(-3px); box-shadow: 0 16px 32px -22px rgba(224,163,106,.5); }
+.qual-nome { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.35; color: var(--texto); }
+.qual-emissores { display: grid; gap: 8px; }
+.qual-emissor {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.03);
+  color: var(--texto-suave); text-decoration: none;
 }
-.curso-origem a { color: var(--texto-suave); text-decoration: none; border-bottom: 1px solid var(--borda); }
-.curso-origem a:hover { color: var(--destaque); border-color: var(--destaque); }
+.qual-dados { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+.qual-inst { font-size: 0.88rem; font-weight: 600; color: var(--texto); }
+.qual-chip { font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--borda); color: var(--texto-fraco); font-variant-numeric: tabular-nums; }
+.qual-abrir { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; font-weight: 600; color: var(--destaque); }
+.qual-abrir svg { width: 15px; height: 15px; transition: transform .25s; }
+.qual-cert:hover, .qual-cert:focus-visible { background: var(--destaque-fundo); }
+.qual-cert:hover .qual-abrir svg, .qual-cert:focus-visible .qual-abrir svg { transform: translate(2px, -2px); }
 
 @media (max-width: 760px) {
-  .curso-lista li { grid-template-columns: 1fr; gap: 2px; }
-  .curso-origem { justify-content: flex-start; }
+  .qual-grade { grid-template-columns: 1fr; }
+  .qual-cartao { padding: 18px; }
 }
+@media (prefers-reduced-motion: reduce) { .qual-cartao, .qual-abrir svg, .qual-filtro { transition: none; } .qual-cartao:hover { transform: none; } }
 
 /* ============ Contato: cartões grandes (ícone, rótulo e endereço) e os currículos para baixar ============ */
 
