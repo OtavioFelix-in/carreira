@@ -57,6 +57,11 @@ function cabeca(pagina) {
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="${URL_SITE}${pagina.arq === "index.html" ? "" : pagina.arq}">
+<meta property="og:image" content="${URL_SITE}assets/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Otávio Felix da Silva — Carreira: experiência, qualificações e eventos">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon-48.png?v=2" sizes="48x48" type="image/png">
